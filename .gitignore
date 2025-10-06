@@ -1,0 +1,15 @@
+# Ignore Terraform state and cache files
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Ignore ZIPs and other binaries
+*.zip
+*.exe
+*.bin
+*.tar.gz
+
+# Ignore crash logs or sensitive data
+crash.log
+*.pem
+
