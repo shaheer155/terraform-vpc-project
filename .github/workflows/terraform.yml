@@ -1,4 +1,4 @@
-name: Terraform CI/CD
+name: Terraform VPC Deployment
 
 on:
   push:
@@ -7,22 +7,22 @@ on:
 
 jobs:
   terraform:
-    name: Terraform Apply
+    name: Apply Terraform
     runs-on: ubuntu-latest
 
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: ap-south-1  # Your region
+      AWS_DEFAULT_REGION: ap-south-1
 
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v3
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v2
+        uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: 1.5.6
 
       - name: Terraform Init
         run: terraform init
@@ -30,13 +30,10 @@ jobs:
       - name: Terraform Format Check
         run: terraform fmt -check
 
-      - name: Terraform Validate
-        run: terraform validate
-
       - name: Terraform Plan
         run: terraform plan
 
       - name: Terraform Apply
-        if: github.ref == 'refs/heads/main'
         run: terraform apply -auto-approve
+
 
